@@ -1,0 +1,55 @@
+CREATE DATABASE IF NOT EXISTS lagjja_informon
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE lagjja_informon;
+
+CREATE TABLE neighborhoods (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE services (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(60) NOT NULL UNIQUE,
+  kind VARCHAR(20) NOT NULL,
+  CONSTRAINT chk_service_kind CHECK (kind IN ('Ujë', 'Rrymë'))
+) ENGINE=InnoDB;
+
+CREATE TABLE causes (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  label VARCHAR(100) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE roles (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(30) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  display_name VARCHAR(80) NOT NULL,
+  role_id INT UNSIGNED NOT NULL DEFAULT 1,
+  CONSTRAINT fk_users_role FOREIGN KEY (role_id) REFERENCES roles(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE notices (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  service_id INT UNSIGNED NOT NULL,
+  neighborhood_id INT UNSIGNED NOT NULL,
+  created_by INT UNSIGNED NOT NULL,
+  start_at DATETIME NOT NULL,
+  end_at DATETIME NOT NULL,
+  description VARCHAR(240) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT chk_notice_dates CHECK (end_at >= start_at),
+  CONSTRAINT fk_notices_service FOREIGN KEY (service_id) REFERENCES services(id),
+  CONSTRAINT fk_notices_neighborhood FOREIGN KEY (neighborhood_id) REFERENCES neighborhoods(id),
+  CONSTRAINT fk_notices_user FOREIGN KEY (created_by) REFERENCES users(id)
+) ENGINE=InnoDB;
+
+CREATE TABLE notice_causes (
+  notice_id INT UNSIGNED NOT NULL,
+  cause_id INT UNSIGNED NOT NULL,
+  PRIMARY KEY (notice_id, cause_id),
+  CONSTRAINT fk_nc_notice FOREIGN KEY (notice_id) REFERENCES notices(id) ON DELETE CASCADE,
+  CONSTRAINT fk_nc_cause FOREIGN KEY (cause_id) REFERENCES causes(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

@@ -1,0 +1,26 @@
+﻿<!doctype html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Njoftime fiktive për ndërprerjet e ujit dhe rrymës sipas lagjeve.">
+  <title>Lagjja Informon | Njoftimet e shërbimeve</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+  <header class="topbar"><a class="brand" href="#" aria-label="Lagjja Informon, faqja kryesore"><span class="brand-mark">LI</span><span>Lagjja <b>Informon</b></span></a><span class="demo-pill"><i></i> Të dhëna demonstrimi</span></header>
+  <main id="main" class="layout">
+    <section class="intro"><div class="eyebrow"><span></span> QENDRA E NJOFTIMEVE</div><h1>Shërbimet e lagjes,<br><em>gjithmonë në dijeni.</em></h1><p>Kontrollo ndërprerjet e planifikuara dhe të papritura të ujit e rrymës në lagjen tënde.</p><div class="intro-meta"><span>◷ Përditësuar për demonstrim</span><span>✳ Informacion fiktiv</span></div></section>
+    <section class="stats" aria-label="Përmbledhje"><article class="stat-card"><span class="stat-icon water-icon">≈</span><div><span class="stat-label">Njoftime gjithsej</span><strong id="total-count">0</strong></div></article><article class="stat-card"><span class="stat-icon power-icon">ϟ</span><div><span class="stat-label">Aktive tani</span><strong id="active-count">0</strong></div></article><article class="stat-card"><span class="stat-icon area-icon">⌖</span><div><span class="stat-label">Lagje të prekura</span><strong id="area-count">0</strong></div></article></section>
+    <section class="workspace"><div class="section-heading"><div><div class="eyebrow">PANELI I LAGJES</div><h2>Njoftimet e shërbimeve</h2></div><button class="primary-button" id="open-form" type="button"><span>＋</span> Shto njoftim</button></div>
+      <div class="toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Kërko lagje ose përshkrim…" aria-label="Kërko njoftime"></label><div class="filters" role="group" aria-label="Filtro sipas shërbimit"><button class="filter active" data-filter="all" type="button">Të gjitha</button><button class="filter" data-filter="Ujë" type="button">≈ Uji</button><button class="filter" data-filter="Rrymë" type="button">ϟ Rryma</button></div></div>
+      <div class="notice-list" id="notice-list" aria-live="polite"></div><div class="empty-state" id="empty-state" hidden><span>⌕</span><h3>Nuk u gjet asnjë njoftim</h3><p>Ndrysho kërkimin ose shto një njoftim të ri.</p></div>
+    </section>
+    <footer><span>Lagjja Informon <b>·</b> Projekt shkollor</span><span>Çdo e dhënë në këtë demonstrim është fiktive.</span></footer>
+  </main>
+  <dialog id="notice-dialog" aria-labelledby="dialog-title"><form id="notice-form"><div class="dialog-head"><div><div class="eyebrow">NJOFTIM I RI</div><h2 id="dialog-title">Shto ndërprerje</h2></div><button class="icon-button" type="button" id="close-form" aria-label="Mbyll">×</button></div><input type="hidden" id="notice-id"><label>Shërbimi<select id="service" required><option value="">Zgjidh shërbimin</option><option>Ujë</option><option>Rrymë</option></select></label><label>Lagjja<input id="neighborhood" maxlength="60" required placeholder="p.sh. Parku i Vogël"></label><div class="field-row"><label>Fillon më<input id="start-date" type="date" required></label><label>Përfundon më<input id="end-date" type="date" required></label></div><div class="field-row time-fields" id="time-fields" hidden><label>Fillon në<input id="start-time" type="time"></label><label>Deri në<input id="end-time" type="time"></label></div><label>Përshkrimi<textarea id="description" rows="3" maxlength="240" required placeholder="Shkruaj arsyen ose hollësitë…"></textarea></label><p class="form-error" id="form-error" role="alert"></p><div class="dialog-actions"><button class="secondary-button" id="cancel-form" type="button">Anulo</button><button class="primary-button" type="submit">Ruaj njoftimin</button></div></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
